@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptlings · RPG de héroes y criptas para Android</title>
+<meta name="description" content="Invoca héroes, baja a las criptas y combate por turnos (automático o manual). Un RPG gracioso para Android, sin cuentas y sin conexión. Un juego de Buski87.">
+<link rel="icon" href="img/icono.png">
+<meta property="og:title" content="Cryptlings">
+<meta property="og:description" content="Invoca 84 héroes, baja a las criptas y combate por turnos. Un RPG gracioso para Android.">
+<meta property="og:image" content="https://plenstudio.github.io/cryptlings-web/img/destacada.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @font-face { font-family: "Bangers"; src: url("fonts/Bangers-Regular.ttf") format("truetype"); font-display: swap; }
+  :root {
+    --night: #14122b; --night2: #1d1940; --purple: #3b2a6b; --gold: #d9a441; --gold2: #f3c969;
+    --green: #6fd16f; --ink: #0d0b1c; --text: #ece8f7; --muted: #b3acd0; --card: #221d47; --line: #0d0b1c;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--night) radial-gradient(ellipse at 50% -10%, #3b2a6b 0, rgba(59,42,107,0) 60%) no-repeat;
+    background-attachment: fixed;
+  }
+  html, body { overflow-x: hidden; }
+  .hero > *, .grid > * { min-width: 0; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; }
+  nav .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Bangers", system-ui, sans-serif; font-size: 1.6rem; letter-spacing: .04em; color: var(--gold2); }
+  nav .brand img { width: 40px; height: 40px; border-radius: 10px; border: 3px solid var(--gold); }
+  .lang { display: flex; gap: 6px; }
+  .lang button {
+    font: inherit; font-weight: 700; border: 3px solid var(--gold); background: var(--night2); color: var(--gold2);
+    border-radius: 999px; padding: 2px 14px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; padding: 24px 0 48px; }
+  .logo { width: 100%; max-width: 460px; display: block; filter: drop-shadow(0 8px 0 rgba(0,0,0,.35)); }
+  .tagline { font-size: 1.3rem; font-weight: 700; margin: 18px 0 24px; color: #fff; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; background: var(--gold); color: var(--ink); text-decoration: none;
+    border-radius: 14px; padding: 12px 22px; font-weight: 800; border: 3px solid var(--ink); box-shadow: 0 5px 0 rgba(0,0,0,.4);
+  }
+  .btn small { display: block; font-size: .75rem; font-weight: 600; opacity: .75; }
+  .btn.alt { background: var(--night2); color: var(--gold2); border-color: var(--gold); }
+  .feature-img { width: 100%; max-width: 360px; justify-self: center; border: 4px solid var(--gold); border-radius: 22px; box-shadow: 0 12px 0 rgba(0,0,0,.35); display: block; }
+  section { margin: 0 0 56px; }
+  h2 {
+    font-family: "Bangers", system-ui, sans-serif; font-weight: 400; letter-spacing: .04em;
+    font-size: clamp(2rem, 5vw, 2.8rem); text-align: center; margin: 0 0 20px; color: var(--gold2);
+    text-shadow: 0 3px 0 rgba(0,0,0,.45);
+  }
+  .gallery { display: flex; gap: 16px; overflow-x: auto; padding: 8px 4px 20px; scroll-snap-type: x mandatory; }
+  .gallery img {
+    width: 230px; flex: 0 0 auto; border-radius: 16px; border: 4px solid var(--gold); scroll-snap-align: center; background: var(--night2);
+  }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--card); border: 3px solid var(--purple); border-radius: 18px; padding: 18px 20px;
+    box-shadow: 0 6px 0 rgba(0,0,0,.3);
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1.15rem; color: var(--gold2); }
+  .card p { margin: 0; color: var(--muted); }
+  .emoji { font-size: 1.8rem; line-height: 1; margin-bottom: 8px; }
+  .elements { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 0 16px; }
+  .chip { border: 3px solid var(--ink); border-radius: 999px; padding: 4px 16px; font-weight: 800; color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+  .chip.llama { background: #d2552b; } .chip.bosque { background: #3f8f4a; } .chip.marea { background: #2f78b8; }
+  .chip.tierra { background: #8b6a3a; } .chip.aire { background: #5fa4c6; } .chip.luz { background: #c9a227; color: #2b2208; text-shadow: none; }
+  .chip.sombra { background: #5a3f93; }
+  .note { text-align: center; color: var(--muted); max-width: 640px; margin: 0 auto; }
+  .story { max-width: 720px; margin: 0 auto; text-align: center; font-size: 1.1rem; }
+  footer { background: var(--ink); color: var(--muted); padding: 28px 0; text-align: center; font-size: .95rem; }
+  footer a { color: var(--gold2); }
+  footer .links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 8px; }
+    .logo { margin: 0 auto; }
+    .cta { justify-content: center; }
+    .grid { grid-template-columns: 1fr; }
+    .gallery img { width: 200px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="img/icono.png" alt=""><span>Cryptlings</span></a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <img class="logo" src="img/logo.png" alt="Cryptlings">
+      <p class="tagline" data-es="Invoca héroes, baja a las criptas y combate a tu manera. Un RPG de humor para Android."
+         data-en="Summon heroes, descend into the crypts and fight your way. A humorous RPG for Android.">Invoca héroes, baja a las criptas y combate a tu manera. Un RPG de humor para Android.</p>
+      <div class="cta">
+        <a class="btn" href="#" aria-disabled="true">
+          <span>▶</span>
+          <span><small data-es="Próximamente en" data-en="Coming soon to">Próximamente en</small>Google Play</span>
+        </a>
+        <a class="btn alt" href="#capturas" data-es="Ver capturas" data-en="See screenshots">Ver capturas</a>
+      </div>
+    </div>
+    <img class="feature-img" src="img/portada.png" alt="La entrada a la cripta de noche, con esqueletos, fantasmas y un gato en los tejados" data-alt-es="La entrada a la cripta de noche, con esqueletos, fantasmas y un gato en los tejados" data-alt-en="The crypt entrance at night, with skeletons, ghosts and a cat on the rooftops">
+  </header>
+
+  <section id="capturas">
+    <h2 data-es="Así se juega" data-en="How it plays">Así se juega</h2>
+    <div class="gallery">
+      <img src="img/03_combate.png" loading="lazy" alt="Combate manual" data-alt-es="Combate manual por turnos" data-alt-en="Manual turn-based combat">
+      <img src="img/02_aldea.png" loading="lazy" alt="Aldea" data-alt-es="La aldea con sus edificios" data-alt-en="The village and its buildings">
+      <img src="img/04_invocacion.png" loading="lazy" alt="Invocación" data-alt-es="Invocación de héroes" data-alt-en="Hero summoning">
+      <img src="img/05_heroes.png" loading="lazy" alt="Héroes" data-alt-es="Tus héroes por elemento y rol" data-alt-en="Your heroes by element and role">
+      <img src="img/06_ficha.png" loading="lazy" alt="Ficha de héroe" data-alt-es="Ficha de héroe" data-alt-en="Hero sheet">
+      <img src="img/07_titanes.png" loading="lazy" alt="Titanes" data-alt-es="Titanes gigantes" data-alt-en="Giant titans">
+      <img src="img/08_bestiario.png" loading="lazy" alt="Bestiario" data-alt-es="El bestiario" data-alt-en="The bestiary">
+      <img src="img/09_mundo2.png" loading="lazy" alt="Mapa" data-alt-es="Mapa de capítulos" data-alt-en="Chapter map">
+      <img src="img/01_titulo.png" loading="lazy" alt="Título" data-alt-es="Pantalla de título" data-alt-en="Title screen">
+    </div>
+  </section>
+
+  <section>
+    <h2 data-es="Qué te espera" data-en="What awaits you">Qué te espera</h2>
+    <div class="grid">
+      <div class="card"><div class="emoji">🔮</div>
+        <h3 data-es="84 héroes por invocar" data-en="84 heroes to summon">84 héroes por invocar</h3>
+        <p data-es="Un gato elegante, una unicornio, un mono ninja, un pato inventor… Cada héroe con su rol, su ataque y su habilidad especial."
+           data-en="An elegant cat, a unicorn, a ninja monkey, an inventor duck… Every hero has their own role, attack and special skill.">Un gato elegante, una unicornio, un mono ninja, un pato inventor… Cada héroe con su rol, su ataque y su habilidad especial.</p></div>
+      <div class="card"><div class="emoji">⚔️</div>
+        <h3 data-es="Combate a tu manera" data-en="Fight your way">Combate a tu manera</h3>
+        <p data-es="Deja que tu equipo luche solo o toma el mando: elige ataque, definitiva y objetivo en cada turno."
+           data-en="Let your team fight on its own or take control: choose the attack, the ultimate and the target every turn.">Deja que tu equipo luche solo o toma el mando: elige ataque, definitiva y objetivo en cada turno.</p></div>
+      <div class="card"><div class="emoji">🏚️</div>
+        <h3 data-es="Aldea y criptas" data-en="Village and crypts">Aldea y criptas</h3>
+        <p data-es="Mejora los edificios de tu aldea y baja a las criptas: 10 capítulos con jefes, cuatro dificultades y un segundo mundo en los cielos."
+           data-en="Upgrade your village buildings and descend into the crypts: 10 chapters with bosses, four difficulties and a second world in the skies.">Mejora los edificios de tu aldea y baja a las criptas: 10 capítulos con jefes, cuatro dificultades y un segundo mundo en los cielos.</p></div>
+      <div class="card"><div class="emoji">🗼</div>
+        <h3 data-es="Mazmorras, torres y titanes" data-en="Dungeons, towers and titans">Mazmorras, torres y titanes</h3>
+        <p data-es="Mazmorras elementales, torres de 30 plantas y titanes gigantes con rangos según el daño que consigas."
+           data-en="Elemental dungeons, 30-floor towers and giant titans with ranks based on the damage you deal.">Mazmorras elementales, torres de 30 plantas y titanes gigantes con rangos según el daño que consigas.</p></div>
+      <div class="card"><div class="emoji">📖</div>
+        <h3 data-es="Bestiario y gremio" data-en="Bestiary and guild">Bestiario y gremio</h3>
+        <p data-es="Completa el libro de monstruos, únete a un gremio y sal de caza con tus compañeros."
+           data-en="Complete the monster book, join a guild and go hunting with your companions.">Completa el libro de monstruos, únete a un gremio y sal de caza con tus compañeros.</p></div>
+      <div class="card"><div class="emoji">🌙</div>
+        <h3 data-es="Sin cuentas ni conexión" data-en="No accounts, no connection">Sin cuentas ni conexión</h3>
+        <p data-es="Sin registro, sin anuncios y sin necesidad de internet. Tu partida se guarda solo en tu móvil."
+           data-en="No sign-up, no ads and no internet needed. Your save stays only on your phone.">Sin registro, sin anuncios y sin necesidad de internet. Tu partida se guarda solo en tu móvil.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-es="Siete elementos" data-en="Seven elements">Siete elementos</h2>
+    <div class="elements">
+      <span class="chip llama" data-es="Llama" data-en="Flame">Llama</span>
+      <span class="chip bosque" data-es="Bosque" data-en="Forest">Bosque</span>
+      <span class="chip marea" data-es="Marea" data-en="Tide">Marea</span>
+      <span class="chip tierra" data-es="Tierra" data-en="Earth">Tierra</span>
+      <span class="chip aire" data-es="Aire" data-en="Air">Aire</span>
+      <span class="chip luz" data-es="Luz" data-en="Light">Luz</span>
+      <span class="chip sombra" data-es="Sombra" data-en="Shadow">Sombra</span>
+    </div>
+    <p class="note" data-es="Llama gana a Bosque, Bosque a Marea, Marea a Tierra, Tierra a Aire y Aire a Llama. Luz y Sombra se enfrentan entre sí. Elige bien a quién llevas."
+       data-en="Flame beats Forest, Forest beats Tide, Tide beats Earth, Earth beats Air and Air beats Flame. Light and Shadow face each other. Choose who you bring wisely.">Llama gana a Bosque, Bosque a Marea, Marea a Tierra, Tierra a Aire y Aire a Llama. Luz y Sombra se enfrentan entre sí. Elige bien a quién llevas.</p>
+  </section>
+
+  <section>
+    <h2 data-es="De dónde sale" data-en="Where it comes from">De dónde sale</h2>
+    <div class="card story">
+      <p data-es="El Rey Bostezón duerme bajo la aldea y las criptas están patas arriba: esqueletos con sueño, limos con un solo ojo y jefes de lo más cascarrabias. Reúne un equipo de héroes bastante raros y ponlo todo en orden."
+         data-en="King Yawner sleeps beneath the village and the crypts are upside down: sleepy skeletons, one-eyed slimes and very grumpy bosses. Gather a team of rather odd heroes and set it all straight.">El Rey Bostezón duerme bajo la aldea y las criptas están patas arriba: esqueletos con sueño, limos con un solo ojo y jefes de lo más cascarrabias. Reúne un equipo de héroes bastante raros y ponlo todo en orden.</p>
+      <p><strong data-es="Un juego de Buski87" data-en="A game by Buski87">Un juego de Buski87</strong></p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacidad.html" data-es="Política de privacidad" data-en="Privacy policy">Política de privacidad</a>
+      <a href="mailto:info.games.b87@gmail.com" data-es="Contacto y soporte" data-en="Contact and support">Contacto y soporte</a>
+    </div>
+    <div>© 2026 Buski87 · Cryptlings</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('[data-set-lang]');
+  function setLang(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-es]').forEach(function (el) {
+      var t = el.getAttribute('data-' + lang);
+      if (t) el.textContent = t;
+    });
+    document.querySelectorAll('[data-alt-es]').forEach(function (el) {
+      var t = el.getAttribute('data-alt-' + lang);
+      if (t) el.alt = t;
+    });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false'); });
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); }); });
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  if (!saved) saved = (navigator.language || 'es').slice(0, 2) === 'es' ? 'es' : 'en';
+  if (saved === 'en') setLang('en');
+})();
+</script>
+</body>
+</html>
